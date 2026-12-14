@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag against the plugin version and the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          config=$(grep -oP "'version'\s*=>\s*'\K[^']+" Config/config.php)
+          if [ "$config" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match Config/config.php version $config" >&2
+            exit 1
+          fi
+          awk -v v="$version" '$0 ~ "^## \\["v"\\]"{f=1;next} /^## \[/{f=0} /^\[.*\]: http/{f=0} f' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "CHANGELOG.md has no section for $version" >&2
+            exit 1
+          fi
+          printf '\n### Install in Mautic\n\nUpload or unpack `MauticMcpBundle-%s.zip` into `plugins/`. The zip already contains the `MauticMcpBundle/` folder, which the automatic source archive does not.\n' "$version" >> notes.md
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build the Mautic plugin zip
+        run: git archive --format=zip --prefix=MauticMcpBundle/ -o "MauticMcpBundle-$VERSION.zip" "$GITHUB_REF_NAME"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md "MauticMcpBundle-$VERSION.zip"

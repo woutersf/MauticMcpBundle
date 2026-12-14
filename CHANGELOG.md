@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A release workflow. Pushing a `v*` tag checks it against `Config/config.php` and the
+  changelog, then publishes a GitHub release with a ready to upload Mautic plugin zip.
+
 ## [1.1.2] - 2026-11-03
 
 ### Fixed
