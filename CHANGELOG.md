@@ -8,7 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- A release workflow. Pushing a `v*` tag checks it against `Config/config.php` and the
+- A release workflow. Pushing a version tag such as `1.1.3` checks it against `Config/config.php` and the
   changelog, then publishes a GitHub release with a ready to upload Mautic plugin zip.
 
 ## [1.1.2] - 2026-11-03
@@ -61,8 +61,8 @@ All notable changes to this project are documented here. The format follows
   Mautic REST API, MCP prompts, and three ways to authenticate: OAuth 2.1 with dynamic
   client registration, a fixed bearer token, and HTTP basic auth.
 
-[Unreleased]: https://github.com/woutersf/MauticMcpBundle/compare/v1.1.2...HEAD
-[1.1.2]: https://github.com/woutersf/MauticMcpBundle/compare/v1.1.1...v1.1.2
-[1.1.1]: https://github.com/woutersf/MauticMcpBundle/compare/v1.1.0...v1.1.1
-[1.1.0]: https://github.com/woutersf/MauticMcpBundle/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/woutersf/MauticMcpBundle/releases/tag/v1.0.0
+[Unreleased]: https://github.com/woutersf/MauticMcpBundle/compare/1.1.2...HEAD
+[1.1.2]: https://github.com/woutersf/MauticMcpBundle/compare/1.1.1...1.1.2
+[1.1.1]: https://github.com/woutersf/MauticMcpBundle/compare/1.1.0...1.1.1
+[1.1.0]: https://github.com/woutersf/MauticMcpBundle/compare/1.0.0...1.1.0
+[1.0.0]: https://github.com/woutersf/MauticMcpBundle/releases/tag/1.0.0

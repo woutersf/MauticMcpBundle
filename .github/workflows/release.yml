@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    tags: ['v*']
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ jobs:
 
       - name: Check the tag against the plugin version and the changelog
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="$GITHUB_REF_NAME"
           config=$(grep -oP "'version'\s*=>\s*'\K[^']+" Config/config.php)
           if [ "$config" != "$version" ]; then
             echo "Tag $GITHUB_REF_NAME does not match Config/config.php version $config" >&2
